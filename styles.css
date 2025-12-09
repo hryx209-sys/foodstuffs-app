@@ -1,0 +1,891 @@
+/* ============================================================================
+   FOODSTUFFS - Stylesheet (Revised & Optimized)
+   ============================================================================ */
+
+:root {
+  --bg1: #f3f4f6;
+  --bg2: #ffffff;
+  --muted: #6b7280;
+  --accent: #2b6ef6;
+  --card: rgba(255, 255, 255, 0.95);
+  --border: #e6e9ee;
+  --danger: #d9534f;
+  --shadow: 0 10px 30px rgba(20, 20, 40, 0.06);
+  --radius: 14px;
+  --maxWidth: 1000px;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ============================================================================
+   BASE STYLES
+   ============================================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg1) 0%, rgba(247, 247, 249, 0.6) 35%, var(--bg2) 100%);
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+/* ============================================================================
+   VIEW SYSTEM
+   ============================================================================ */
+
+.view {
+  display: none;
+  width: 100%;
+  max-width: var(--maxWidth);
+}
+
+.view.active {
+  display: block;
+}
+
+/* ============================================================================
+   LOGIN VIEW
+   ============================================================================ */
+
+.login-wrapper {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  padding: 30px 18px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 8px;
+  font-size: 30px;
+  color: #111;
+  margin-bottom: 18px;
+  text-transform: lowercase;
+}
+
+.brand.small {
+  font-size: 20px;
+  letter-spacing: 6px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.card-title {
+  margin: 0 0 14px 0;
+  font-size: 20px;
+  letter-spacing: 4px;
+  color: #222;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.field-label {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  letter-spacing: 0;
+  font-size: 12px;
+  text-transform: lowercase;
+  font-weight: 600;
+}
+
+.text-input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow 0.12s, border-color 0.12s;
+  background: white;
+  font-family: inherit;
+}
+
+.text-input:focus {
+  box-shadow: 0 6px 18px rgba(43, 110, 246, 0.08);
+  border-color: rgba(43, 110, 246, 0.35);
+}
+
+.enter-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  margin-top: 10px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+
+.enter-btn:hover {
+  background: #1e5ed9;
+}
+
+.error {
+  color: var(--danger);
+  margin-top: 8px;
+  min-height: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.footer-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ============================================================================
+   NAVIGATION & HEADER
+   ============================================================================ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: lowercase;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  background: #e8eef5;
+}
+
+.nav-btn.active {
+  background: #f1f5f9;
+  color: #111;
+}
+
+.right-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.user-welcome {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.small-ghost {
+  border: 1px solid var(--border);
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.small-ghost:hover {
+  background: #f9fafb;
+}
+
+.simple-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.back {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.back:hover {
+  color: #111;
+}
+
+/* ============================================================================
+   CONTENT AREA
+   ============================================================================ */
+
+.content {
+  padding: 10px 0;
+}
+
+.page-title {
+  text-transform: lowercase;
+  font-weight: 800;
+  font-size: 28px;
+  margin: 6px 0 14px 0;
+  letter-spacing: 1px;
+}
+
+/* ============================================================================
+   BUTTONS
+   ============================================================================ */
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+  font-size: 14px;
+}
+
+.primary:hover {
+  background: #1e5ed9;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.secondary:hover {
+  background: #f1f5f9;
+  border-color: var(--accent);
+}
+
+.danger-btn {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.danger-btn:hover {
+  background: #fee;
+  border-color: var(--danger);
+}
+
+.action-row {
+  margin-bottom: 14px;
+}
+
+/* ============================================================================
+   EMPTY STATE
+   ============================================================================ */
+
+.empty-state {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px dashed var(--border);
+  padding: 26px;
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-title {
+  font-size: 22px;
+  letter-spacing: 6px;
+  text-transform: lowercase;
+  color: #555;
+}
+
+.empty-sub {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* ============================================================================
+   RECIPE CARDS & GRID
+   ============================================================================ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.recipe-card {
+  background: white;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-height: 180px;
+}
+
+.recipe-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #111;
+}
+
+.recipe-card p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.recipe-card ul {
+  margin: 6px 0 0 18px;
+  padding: 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.recipe-card li {
+  margin: 2px 0;
+}
+
+.more-items {
+  font-size: 12px;
+  color: var(--accent);
+  margin-top: 6px;
+}
+
+.recipe-card-content {
+  padding-bottom: 6px;
+}
+
+.delete-icon {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.delete-icon:hover {
+  opacity: 1;
+}
+
+.trash-svg {
+  width: 20px;
+  height: 20px;
+  color: #666;
+}
+
+/* ============================================================================
+   RECIPE DETAIL VIEW
+   ============================================================================ */
+
+.recipe-card-large {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  min-height: 160px;
+}
+
+.recipe-detail p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.recipe-detail strong {
+  color: #333;
+  font-weight: 700;
+}
+
+.recipe-detail ul {
+  margin: 8px 0 0 20px;
+  padding: 0;
+}
+
+.recipe-detail li {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.instructions {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+
+.rv-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================================
+   FORMS
+   ============================================================================ */
+
+.recipe-form {
+  max-width: 760px;
+  padding: 6px 0;
+}
+
+.recipe-form label {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.recipe-form textarea.expanding {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.recipe-form textarea.expanding:focus {
+  box-shadow: 0 6px 18px rgba(43, 110, 246, 0.08);
+  border-color: rgba(43, 110, 246, 0.35);
+  outline: none;
+}
+
+.ing-controls {
+  margin-top: 10px;
+}
+
+.ingredient-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.ingredient-row input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.ingredient-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.ingredient-row .ing-name {
+  flex: 2;
+}
+
+.ingredient-row .ing-qty {
+  flex: 1;
+}
+
+.ingredient-row .remove-ing {
+  background: #fee;
+  color: var(--danger);
+  border: 1px solid #fcc;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.ingredient-row .remove-ing:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.form-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ============================================================================
+   SHOPPING LISTS
+   ============================================================================ */
+
+.list-card .list-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.list-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  min-height: 200px;
+}
+
+.shopping-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.shopping-list li {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shopping-list li:last-child {
+  border-bottom: none;
+}
+
+.item-name {
+  font-weight: 600;
+  color: #111;
+  flex: 1;
+}
+
+.item-qty {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ============================================================================
+   MEAL PLANNER
+   ============================================================================ */
+
+.plan-controls {
+  margin-bottom: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.grid-week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.day-card {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.day-header {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  text-transform: capitalize;
+}
+
+.meals-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meal-slot {
+  padding: 10px;
+  background: rgba(43, 110, 246, 0.02);
+  border-radius: 8px;
+  border: 1px solid rgba(43, 110, 246, 0.08);
+  transition: all 0.2s;
+}
+
+.meal-slot:hover {
+  background: rgba(43, 110, 246, 0.05);
+  border-color: rgba(43, 110, 246, 0.15);
+}
+
+.meal-type {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.meal-recipe {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.meal-recipe:hover {
+  color: var(--accent);
+}
+
+.meal-recipe strong {
+  font-size: 14px;
+  display: block;
+}
+
+.meal-meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ============================================================================
+   MODAL
+   ============================================================================ */
+
+.modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 12, 0.5);
+  z-index: 1000;
+}
+
+.modal-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 480px;
+  width: 92%;
+  box-shadow: 0 14px 40px rgba(10, 10, 20, 0.25);
+}
+
+.modal-card h3 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+}
+
+.chooser-lists {
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.list-choice-btn {
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.list-choice-btn:hover {
+  background: #f1f5f9;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.no-lists {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 12px;
+}
+
+.or-divider {
+  text-align: center;
+  color: var(--muted);
+  margin: 16px 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 900px) {
+  .grid-week {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .app {
+    padding: 18px;
+  }
+  
+  .login-wrapper {
+    padding: 18px;
+  }
+  
+  .brand {
+    font-size: 22px;
+    letter-spacing: 6px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .text-input {
+    padding: 10px;
+  }
+  
+  .enter-btn {
+    padding: 10px;
+  }
+  
+  .page-title {
+    font-size: 22px;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .grid-week {
+    grid-template-columns: 1fr;
+  }
+  
+  .topbar {
+    flex-wrap: wrap;
+  }
+  
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  
+  .right-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 500px) {
+  .ingredient-row {
+    flex-direction: column;
+  }
+  
+  .ingredient-row .remove-ing {
+    width: 100%;
+  }
+  
+  .rv-actions {
+    flex-direction: column;
+  }
+  
+  .rv-actions button {
+    width: 100%;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions button {
+    width: 100%;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .modal-actions button {
+    width: 100%;
+  }
+}

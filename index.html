@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foodstuffs - Recipe Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="view active">
+      <div class="login-wrapper">
+        <div class="brand">foodstuffs</div>
+
+        <div class="card">
+          <h1 class="card-title">LOG IN</h1>
+
+          <form id="loginForm" autocomplete="off">
+            <label class="field-label" for="username">username</label>
+            <input id="username" class="text-input" type="text" autocomplete="off" required />
+
+            <label class="field-label" for="password">password</label>
+            <input id="password" class="text-input" type="password" autocomplete="off" required />
+
+            <button class="enter-btn" type="submit">log in</button>
+
+            <p id="loginError" class="error" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="footer-note">press enter to continue</div>
+      </div>
+    </section>
+
+    <!-- HOME VIEW -->
+    <section id="homeView" class="view">
+      <header class="topbar">
+        <div class="brand small">foodstuffs</div>
+
+        <nav class="nav">
+          <button class="nav-btn active" data-view="home">home</button>
+          <button class="nav-btn" data-view="add">add recipes</button>
+          <button class="nav-btn" data-view="plan">plan my meal</button>
+          <button class="nav-btn" data-view="lists">shopping list</button>
+        </nav>
+
+        <div class="right-actions">
+          <span class="user-welcome">Welcome, <strong id="userNameDisplay"></strong></span>
+          <button id="logoutBtn" class="small-ghost">Log out</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <h2 class="page-title">home</h2>
+
+        <div id="emptyState" class="empty-state">
+          <p class="empty-title">e m p t y &nbsp; l i s t</p>
+          <p class="empty-sub">this is the initial state of the home page since user has not added any recipes yet</p>
+        </div>
+
+        <div id="recipesGrid" class="grid hidden"></div>
+      </section>
+    </section>
+
+    <!-- ADD RECIPE VIEW -->
+    <section id="addView" class="view">
+      <header class="simple-head">
+        <button class="back" data-view="home">&larr; back</button>
+        <div class="brand small">foodstuffs</div>
+      </header>
+
+      <div class="content">
+        <h2 class="page-title">add recipes</h2>
+
+        <form id="addRecipeForm" class="recipe-form" autocomplete="off">
+          <label>Recipe name</label>
+          <input id="r_name" class="text-input" type="text" required />
+
+          <label>Food type</label>
+          <input id="r_type" class="text-input" type="text" placeholder="e.g., breakfast, lunch, dinner" />
+
+          <label>Preparation time (minutes)</label>
+          <input id="r_time" class="text-input" type="number" min="0" placeholder="e.g., 30" />
+
+          <label>Instructions</label>
+          <textarea id="r_instructions" class="expanding" rows="4" placeholder="Step by step cooking instructions..."></textarea>
+
+          <label>Ingredients</label>
+          <div id="ingredientsContainer"></div>
+          <div class="ing-controls">
+            <button type="button" id="addIngBtn" class="secondary">+ add ingredient</button>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary">save recipe</button>
+            <button type="button" class="secondary" data-view="home">cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RECIPE DETAIL VIEW -->
+    <section id="recipeView" class="view">
+      <header class="simple-head">
+        <button class="back" data-view="home">&larr; back</button>
+        <div class="brand small">foodstuffs</div>
+      </header>
+
+      <div class="content">
+        <h2 id="rv_title" class="page-title"></h2>
+
+        <div id="rv_content" class="recipe-card-large"></div>
+
+        <div class="rv-actions">
+          <button id="rv_editBtn" class="secondary">edit recipe</button>
+          <button id="rv_saveBtn" class="primary hidden">save changes</button>
+          <button id="rv_cancelBtn" class="secondary hidden">cancel</button>
+          <button id="rv_addListBtn" class="primary">add to shopping list</button>
+          <button id="rv_deleteBtn" class="danger-btn">delete recipe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOPPING LISTS VIEW -->
+    <section id="listsView" class="view">
+      <header class="simple-head">
+        <button class="back" data-view="home">&larr; back</button>
+        <div class="brand small">foodstuffs</div>
+      </header>
+
+      <div class="content">
+        <h2 class="page-title">shopping lists</h2>
+
+        <div class="action-row">
+          <button id="createListBtn" class="primary">+ new shopping list</button>
+        </div>
+
+        <div id="listsGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- SHOPPING LIST DETAIL VIEW -->
+    <section id="listFileView" class="view">
+      <header class="simple-head">
+        <button class="back" data-view="lists">&larr; back</button>
+        <div class="brand small">foodstuffs</div>
+      </header>
+
+      <div class="content">
+        <h2 id="listFileTitle" class="page-title"></h2>
+        <div id="listFileContent" class="list-content"></div>
+      </div>
+    </section>
+
+    <!-- MEAL PLANNER VIEW -->
+    <section id="planView" class="view">
+      <header class="simple-head">
+        <button class="back" data-view="home">&larr; back</button>
+        <div class="brand small">foodstuffs</div>
+      </header>
+
+      <div class="content">
+        <h2 class="page-title">7-day meal plan</h2>
+
+        <div class="plan-controls">
+          <button id="generatePlanBtn" class="primary">generate 7-day plan</button>
+          <button id="planCreateListBtn" class="secondary hidden">create shopping list from plan</button>
+        </div>
+
+        <div id="weekGrid" class="grid-week"></div>
+      </div>
+    </section>
+
+    <!-- LIST CHOOSER MODAL -->
+    <div id="listChooser" class="modal hidden">
+      <div class="modal-card">
+        <h3>Add to Shopping List</h3>
+        
+        <div id="chooserExisting" class="chooser-lists"></div>
+        
+        <div class="or-divider">or create new list</div>
+        
+        <input id="newListName" class="text-input" placeholder="New list name (optional)" />
+        
+        <div class="modal-actions">
+          <button id="createAndAddBtn" class="primary">create & add</button>
+          <button id="cancelChooser" class="secondary">cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
