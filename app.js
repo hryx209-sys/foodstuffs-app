@@ -73,33 +73,36 @@ let state = {
 
 const DB = {
     // Generic API call function
-    async call(action, data = {}) {
-        try {
-            const response = await fetch(API_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ action, ...data })
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+   async call(action, data = {}) {
+    try {
+        const formData = new URLSearchParams();
+        formData.append('action', action);
+        
+        for (const key in data) {
+            if (typeof data[key] === 'object') {
+                formData.append(key, JSON.stringify(data[key]));
+            } else {
+                formData.append(key, data[key]);
             }
-
-            const result = await response.json();
-
-            if (!result.success) {
-                throw new Error(result.error || 'Operation failed');
-            }
-
-            return result;
-        } catch (error) {
-            console.error('Database error:', error);
-            alert(`Database error: ${error.message}\n\nPlease check your internet connection and API configuration.`);
-            throw error;
         }
-    },
+
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            body: formData,
+            redirect: 'follow'
+        });
+
+        const result = await response.json();
+        if (!result.success) {
+            throw new Error(result.error || 'Operation failed');
+        }
+        return result;
+    } catch (error) {
+        console.error('Database error:', error);
+        alert(`Database error: ${error.message}`);
+        throw error;
+    }
+}
 
     // Get all recipes
     async getRecipes() {
